@@ -12,7 +12,7 @@ export function TypeChip({ type }: { type: Opportunity["type"] }) {
 export function OppCard({ o }: { o: Opportunity }) {
   const closed = o.status === "closed";
   return (
-    <Link className={`bm-card${closed ? " is-closed" : ""}`} href={`/opportunites/${o.slug}`}>
+    <Link className={`bm-card t-${o.type}${closed ? " is-closed" : ""}`} href={`/opportunites/${o.slug}`}>
       <div className="bm-card-top"><TypeChip type={o.type} />{closed && <span className="bm-chip off"><T fr="Clôturée" en="Closed" /></span>}</div>
       <h3><B fr={o.title_fr} en={o.title_en} /></h3>
       {o.organization && <p className="bm-org">{o.organization}</p>}

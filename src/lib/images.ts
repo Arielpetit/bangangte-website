@@ -93,6 +93,7 @@ export const IMG = {
   chef_bamena2: { path: "9/99/Place_Chefferie_Bamena_-_panoramio.jpg", width: 3648, author: "J. Nicolas Konda Yans", license: "CC BY 3.0", fr: "La place de la chefferie de Bamena", en: "The Bamena chiefdom square" },
   mont_batchingou: { path: "a/a1/Mont_Batchingou_%282098m%29.jpg", width: 1080, author: "SMCedric", license: "CC0", fr: "Le mont Batchingou (2 098 m)", en: "Mount Batchingou (2,098 m)" },
   rue: { path: "/images/local/rue-bangangte.jpg", width: 1672, author: "Photo de la ville", license: "droits réservés", fr: "Une avenue de Bangangté bordée de lampadaires solaires", en: "A Bangangté avenue lined with solar street lamps" },
+  atelier_numerique: { path: "2/22/Un_atelier_de_formation_en_culture_libre_%C3%A0_Douala_au_Cameroun.jpg", width: 3133, author: "René Nkowa", license: "CC BY-SA 4.0", fr: "Des jeunes en atelier de formation numérique au Cameroun", en: "Young people in a digital training workshop in Cameroon" },
   ville_air: { path: "/images/local/vue-aerienne-ville.jpg", width: 1024, author: "Photo de la ville", license: "droits réservés", fr: "Le centre-ville de Bangangté vu du ciel", en: "Downtown Bangangté from above" },
 } satisfies Record<string, ImageInfo>;
 
