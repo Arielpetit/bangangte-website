@@ -8,7 +8,11 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "bangangte-site" }],
   // Adresse publique : l'enregistrement DNS et le certificat existent déjà.
-  "routes": [{ "pattern": "bangangte.skyengpro.site", "custom_domain": true }],
+  "routes": [
+    { "pattern": "bangangte.skyengpro.site", "custom_domain": true },
+    // Plateforme BEM (Bureau municipal de l'emploi) : même application, sous-domaine dédié.
+    { "pattern": "bem.bangangte.skyengpro.site", "custom_domain": true }
+  ],
   // Variables publiques (clé anonyme Supabase). La clé service_role se met en secret :
   //   npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
   "vars": {},

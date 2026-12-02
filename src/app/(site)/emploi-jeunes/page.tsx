@@ -5,12 +5,11 @@ import { Hero } from "@/components/Hero";
 import { getPosts, getSettings } from "@/lib/data/content";
 import { meta } from "@/lib/meta";
 import type { Bi } from "@/lib/nav";
+import { BEM_URL } from "@/lib/bem/config";
 
 export const dynamic = "force-dynamic";
-export const metadata = meta("Emploi des jeunes", "Youth employment", "Ce que fait la Commune de Bangangté pour l'emploi des jeunes : Bureau municipal de l'emploi, stages, programmes ORFEV-Jeunes et JEME, et la future plateforme en ligne du BEM.");
+export const metadata = meta("Emploi des jeunes", "Youth employment", "Ce que fait la Commune de Bangangté pour l'emploi des jeunes : Bureau municipal de l'emploi, stages, programmes ORFEV-Jeunes et JEME, et la plateforme en ligne du BEM.");
 
-// Adresse de la plateforme BEM : à renseigner dans NEXT_PUBLIC_BEM_URL quand le sous-domaine est en ligne.
-const BEM_URL = process.env.NEXT_PUBLIC_BEM_URL ?? "";
 
 const PROGRAMMES: { icon: string; t: Bi; d: Bi }[] = [
   { icon: "briefcase", t: { fr: "Bureau municipal de l'emploi (BEM)", en: "Municipal employment office (BEM)" }, d: { fr: "À l'hôtel de ville, des jeunes stagiaires du programme ORFEV-Jeunes reçoivent chaque jour les chercheurs d'emploi : orientation, centres de formation, offres disponibles, conseils pour l'insertion.", en: "At the town hall, young trainees of the ORFEV-Jeunes programme welcome jobseekers every day: guidance, training centres, available offers and advice on finding work." } },
@@ -52,7 +51,7 @@ export default async function EmploiJeunes() {
         crumb={{ fr: "Emploi des jeunes", en: "Youth employment" }}
         kicker={{ fr: "Jeunesse et insertion", en: "Youth and inclusion" }}
         title={{ fr: "Emploi des jeunes", en: "Youth employment" }}
-        lead={{ fr: "Orientation, stages, formations et emplois : ce que la commune fait pour les jeunes de Bangangté, et la plateforme en ligne du BEM, qui rassemblera toutes les opportunités.", en: "Guidance, internships, training and jobs: what the council does for the young people of Bangangté, and the BEM online platform that will gather every opportunity." }}
+        lead={{ fr: "Orientation, stages, formations et emplois : ce que la commune fait pour les jeunes de Bangangté, et la plateforme en ligne du BEM, qui rassemble toutes les opportunités.", en: "Guidance, internships, training and jobs: what the council does for the young people of Bangangté, and the BEM online platform that gathers every opportunity." }}
         img="jeunesse_defile"
         inset="udm5"
         badge={{ big: "BEM", small: { fr: "Bureau municipal de l'emploi", en: "Municipal employment office" } }}
@@ -79,7 +78,7 @@ export default async function EmploiJeunes() {
       <div className="band" aria-hidden="true" />
       <section className="sec sec-dark" id="bem">
         <div className="wrap">
-          <p className="kicker" data-reveal><T fr="Bientôt en ligne" en="Coming online" /></p>
+          <p className="kicker" data-reveal><T fr="En ligne" en="Online" /></p>
           <h2 data-reveal>BEM <small className="bem-sub"><T fr="La plateforme en ligne du Bureau municipal de l'emploi" en="The Municipal Employment Office's online platform" /></small></h2>
           <p className="lead" data-reveal><T fr="Une plateforme à part, dédiée aux jeunes de Bangangté : les employeurs y publient leurs opportunités, les jeunes s'y inscrivent. Séminaires, ateliers et programmes y trouvent aussi leur place." en="A separate platform for the young people of Bangangté: employers post their opportunities and young people sign up. Seminars, workshops and programmes will have a home there too." /></p>
           <div className="bem-cols" data-stagger>
@@ -93,19 +92,15 @@ export default async function EmploiJeunes() {
             </div>
           </div>
           <div className="btn-row" data-reveal style={{ marginTop: "1.8rem" }}>
-            {BEM_URL
-              ? <a className="btn btn-gold" href={BEM_URL} rel="noopener" target="_blank"><T fr="Accéder à BEM" en="Open BEM" /><Icon name="external" /></a>
-              : <>
-                  <span className="btn btn-gold is-soon" aria-disabled="true"><T fr="BEM ouvre bientôt" en="BEM opens soon" /></span>
-                  <Link className="btn btn-glass" href="/contact"><T fr="Être prévenu du lancement" en="Get notified at launch" /></Link>
-                </>}
+            <a className="btn btn-gold" href={BEM_URL} rel="noopener"><T fr="Accéder à BEM" en="Open BEM" /><Icon name="external" /></a>
+            <a className="btn btn-glass" href={`${BEM_URL}/opportunites`} rel="noopener"><T fr="Voir les opportunités" en="See the opportunities" /></a>
           </div>
         </div>
       </section>
 
       <section className="sec">
         <div className="wrap">
-          <SecHead kicker={{ fr: "Comment ça marchera", en: "How it will work" }} title={{ fr: "Trois étapes pour un jeune", en: "Three steps for a young person" }} />
+          <SecHead kicker={{ fr: "Comment ça marche", en: "How it works" }} title={{ fr: "Trois étapes pour un jeune", en: "Three steps for a young person" }} />
           <ol className="bem-steps" data-stagger>
             {STEPS.map((s, i) => (
               <li key={s.t.fr}><span className="n">{i + 1}</span><div><h3><T fr={s.t.fr} en={s.t.en} /></h3><p><T fr={s.d.fr} en={s.d.en} /></p></div></li>
@@ -127,7 +122,7 @@ export default async function EmploiJeunes() {
       <section className="sec sec-alt">
         <div className="wrap split">
           <div>
-            <p className="kicker" data-reveal><T fr="En attendant la plateforme" en="Until the platform opens" /></p>
+            <p className="kicker" data-reveal><T fr="Sur place" en="In person" /></p>
             <h2 data-reveal><T fr="Passez au Bureau municipal de l'emploi" en="Visit the municipal employment office" /></h2>
             <p className="lead" data-reveal><T fr="Jeune diplômé, chercheur d'emploi ou porteur de projet : l'équipe du BEM vous écoute et vous oriente, à l'hôtel de ville." en="Recent graduate, jobseeker or project owner: the BEM team listens and guides you, at the town hall." /></p>
             <ul className="list-check" data-stagger>
@@ -139,8 +134,8 @@ export default async function EmploiJeunes() {
           <div className="panel" data-reveal="right">
             <div className="pi"><Icon name="briefcase" /></div>
             <h3><T fr="Vous êtes employeur ou organisateur ?" en="Are you an employer or organiser?" /></h3>
-            <p><T fr="Entreprise, association, établissement de formation : proposez des stages, des emplois ou un séminaire aux jeunes de Bangangté. Écrivez-nous pour être référencé dès l'ouverture de BEM." en="Company, association or training centre: offer internships, jobs or a seminar to the young people of Bangangté. Write to us to be listed when BEM opens." /></p>
-            <Link className="btn btn-solid" href="/contact"><T fr="Écrire à la mairie" en="Write to the council" /><Icon name="arrow" /></Link>
+            <p><T fr="Entreprise, association, établissement de formation : proposez des stages, des emplois ou un séminaire aux jeunes de Bangangté. Proposez votre offre sur BEM : le bureau la vérifie, puis la publie." en="Company, association or training centre: offer internships, jobs or a seminar to the young people of Bangangté. Write to us to be listed when BEM opens." /></p>
+            <a className="btn btn-solid" href={`${BEM_URL}/employeurs#proposer`} rel="noopener"><T fr="Proposer une offre sur BEM" en="Post an offer on BEM" /><Icon name="arrow" /></a>
           </div>
         </div>
       </section>

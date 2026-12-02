@@ -1,3 +1,5 @@
+import { BEM_STATUS, BEM_TYPES, EDUCATION_LEVELS } from "@/lib/bem/types";
+import { BEM_URL } from "@/lib/bem/config";
 import { COMMUNIQUE_KINDS, EVENT_CATEGORIES, POST_CATEGORIES, PROCEDURE_THEMES, PROJECT_STATUS } from "@/lib/data/types";
 
 export type FieldType = "text" | "textarea" | "rich" | "select" | "bool" | "date" | "datetime" | "image" | "gallery" | "file" | "list" | "number" | "slug" | "relation" | "icon";
@@ -229,6 +231,60 @@ export const RESOURCES: Resource[] = [
       { name: "slug", label: "Adresse de la page", type: "slug", side: true, slugFrom: "title_fr", required: true },
     ],
   },
+  {
+    key: "bem_offres", table: "bem_opportunities", label: "Offres BEM", singular: "offre", icon: "briefcase", titleField: "title_fr", dateField: "created_at", hasStatus: false, order: ["created_at", false],
+    badge: (r) => BEM_STATUS[r.status as keyof typeof BEM_STATUS]?.fr ?? null,
+    publicPath: (r) => `${BEM_URL}/opportunites/${r.slug}`,
+    intro: "Emplois, stages, formations, programmes et séminaires de la plateforme BEM. Une offre proposée par un employeur arrive « En attente de vérification » : appelez la personne (coordonnées en bas à droite), vérifiez que l'offre est réelle et gratuite pour les candidats, puis passez l'état sur « Publiée ». Passez-la sur « Clôturée » quand elle n'accepte plus de candidatures.",
+    defaults: () => ({ status: "published", type: "emploi", source: "bem", apply_mode: "bem", featured: false, organization: "Commune de Bangangté" }),
+    fields: [
+      { name: "title_fr", label: "Titre", type: "text", required: true, lang: "fr", max: 180 },
+      { name: "title_en", label: "Title", type: "text", lang: "en", max: 180 },
+      { name: "summary_fr", label: "En deux phrases", type: "textarea", required: true, lang: "fr", max: 400 },
+      { name: "summary_en", label: "Summary", type: "textarea", lang: "en", max: 400 },
+      { name: "description_fr", label: "Description complète", type: "textarea", required: true, lang: "fr", help: "Séparez les paragraphes par une ligne vide." },
+      { name: "description_en", label: "Full description", type: "textarea", lang: "en" },
+      { name: "eligibility_fr", label: "Profil recherché", type: "text", lang: "fr" },
+      { name: "eligibility_en", label: "Who can apply", type: "text", lang: "en" },
+      { name: "remuneration_fr", label: "Rémunération", type: "text", lang: "fr" },
+      { name: "remuneration_en", label: "Pay", type: "text", lang: "en" },
+      { name: "status", label: "État", type: "select", side: true, options: Object.entries(BEM_STATUS).map(([value, v]) => ({ value, label: v.fr })) },
+      { name: "type", label: "Type", type: "select", side: true, options: opts(BEM_TYPES) },
+      { name: "organization", label: "Organisation", type: "text", side: true, required: true },
+      { name: "location", label: "Lieu", type: "text", side: true },
+      { name: "deadline", label: "Date limite", type: "date", side: true },
+      { name: "starts_at", label: "Début (séminaire)", type: "datetime", side: true },
+      { name: "ends_at", label: "Fin (séminaire)", type: "datetime", side: true },
+      { name: "places", label: "Nombre de places", type: "number", side: true },
+      { name: "apply_mode", label: "Candidature", type: "select", side: true, options: [{ value: "bem", label: "Par le BEM (formulaire)" }, { value: "external", label: "Sur le site de l'organisateur" }] },
+      { name: "apply_url", label: "Lien de candidature externe", type: "text", side: true, placeholder: "https://…" },
+      { name: "featured", label: "À la une", type: "bool", side: true },
+      { name: "source", label: "Origine", type: "select", side: true, options: [{ value: "bem", label: "Créée par le BEM" }, { value: "employer", label: "Proposée par un employeur" }] },
+      { name: "submitter_name", label: "Contact : nom (privé)", type: "text", side: true },
+      { name: "submitter_phone", label: "Contact : téléphone (privé)", type: "text", side: true },
+      { name: "submitter_email", label: "Contact : e-mail (privé)", type: "text", side: true },
+      { name: "notes", label: "Notes internes (privées)", type: "textarea", side: true },
+      { name: "slug", label: "Adresse de la page", type: "slug", side: true, slugFrom: "title_fr", required: true },
+    ],
+  },
+  {
+    key: "bem_candidatures", table: "bem_applications", label: "Candidatures BEM", singular: "candidature", icon: "inbox", titleField: "full_name", dateField: "created_at", hasStatus: false, order: ["created_at", false],
+    badge: (r) => ({ new: "Nouvelle", contacted: "Contacté", shortlisted: "Présélectionné", accepted: "Accepté", declined: "Refusé" } as Record<string, string>)[r.status as string] ?? null,
+    intro: "Candidatures et inscriptions reçues sur la plateforme BEM. Appelez le jeune, puis faites avancer l'état. Les données sont personnelles : ne les partagez qu'avec l'organisateur de l'offre concernée.",
+    defaults: () => ({ status: "new", consent: true }),
+    fields: [
+      { name: "full_name", label: "Nom complet", type: "text", required: true },
+      { name: "phone", label: "Téléphone ou WhatsApp", type: "text", required: true },
+      { name: "email", label: "E-mail", type: "text" },
+      { name: "quartier", label: "Quartier ou village", type: "text" },
+      { name: "age", label: "Âge", type: "number" },
+      { name: "education", label: "Niveau d'études", type: "select", options: EDUCATION_LEVELS.map((l) => ({ value: l.v, label: l.fr })) },
+      { name: "message", label: "Message", type: "textarea" },
+      { name: "opportunity_id", label: "Offre", type: "relation", side: true, required: true, relation: { table: "bem_opportunities", label: "title_fr" } },
+      { name: "status", label: "Suivi", type: "select", side: true, options: [{ value: "new", label: "Nouvelle" }, { value: "contacted", label: "Contacté" }, { value: "shortlisted", label: "Présélectionné" }, { value: "accepted", label: "Accepté" }, { value: "declined", label: "Refusé" }] },
+      { name: "notes", label: "Notes internes", type: "textarea", side: true },
+    ],
+  },
 ];
 
 export const resourceByKey = (key: string) => RESOURCES.find((r) => r.key === key);
@@ -236,10 +292,11 @@ export const resourceByKey = (key: string) => RESOURCES.find((r) => r.key === ke
 export const NAV_GROUPS: { label: string; keys: string[] }[] = [
   { label: "Publier", keys: ["actualites", "communiques", "agenda", "projets", "albums"] },
   { label: "La Mairie", keys: ["personnes", "services", "commissions", "demarches"] },
+  { label: "BEM (emploi des jeunes)", keys: ["bem_offres", "bem_candidatures"] },
 ];
 
 /** Libellés « nouveau / nouvelle » accordés. */
 export const NEW_LABEL: Record<string, string> = {
   actualites: "Nouvelle actualité", communiques: "Nouveau communiqué", agenda: "Nouvel événement", projets: "Nouveau projet",
-  albums: "Nouvel album", personnes: "Nouvelle personne", services: "Nouveau service", commissions: "Nouvelle commission", demarches: "Nouvelle démarche",
+  albums: "Nouvel album", bem_offres: "Nouvelle offre", bem_candidatures: "Nouvelle candidature", personnes: "Nouvelle personne", services: "Nouveau service", commissions: "Nouvelle commission", demarches: "Nouvelle démarche",
 };
